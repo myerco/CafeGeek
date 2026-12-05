@@ -19,6 +19,9 @@ layout: default
           <a href="{{ page.url | absolute_url }}" class="u-url" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
         </h1>{% endif %}
         {% include page__meta.html %}
+        {% if page.drive_folder and page.drive_folder != "" %}
+          <p><a class="btn btn--inverse btn--small" href="{{ page.drive_folder }}" target="_blank" rel="noopener">Abrir pasta do tema no Drive</a></p>
+        {% endif %}
       </header>
 
       <section class="page__content e-content" itemprop="text">
@@ -29,6 +32,14 @@ layout: default
               {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
             </nav>
           </aside>
+        {% endif %}
+        {% if page.objetivos and page.objetivos.size > 0 %}
+          <h2>Objetivos</h2>
+          <ul>
+            {% for objetivo in page.objetivos %}
+              <li>{{ objetivo }}</li>
+            {% endfor %}
+          </ul>
         {% endif %}
         {{ content }}
       </section>

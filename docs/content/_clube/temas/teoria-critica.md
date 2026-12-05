@@ -1,32 +1,36 @@
 ---
-title: "Teoria Crítica"
+title: Teoria Crítica
 layout: tema
 tipo: temas
 categories:
-  - temas
+- temas
 tema_id: teoria-critica
-excerpt: "Indústria cultural, filosofia da libertação e pedagogia crítica: como o consentimento se produz e como a emancipação é possível."
-date: 2026-12-05T08:00:00-04:00
+excerpt: 'Indústria cultural, filosofia da libertação e pedagogia crítica: como o
+  consentimento se produz e como a emancipação é possível.'
+date: 2026-12-05 08:00:00-04:00
 objetivos:
-  - "Identificar os mecanismos de produção de consentimento na indústria cultural."
-  - "Comparar a crítica de Adorno e Horkheimer com a filosofia da libertação de Dussel e a pedagogia de bell hooks."
-  - "Analisar a Revolução Haitiana como apropriação estratégica das contradições do discurso hegemônico."
-  - "Discutir o capitalismo canibal e a dependência das esferas não mercantilizadas."
+- Identificar os mecanismos de produção de consentimento na indústria cultural.
+- Comparar a crítica de Adorno e Horkheimer com a filosofia da libertação de Dussel
+  e a pedagogia de bell hooks.
+- Analisar a Revolução Haitiana como apropriação estratégica das contradições do discurso
+  hegemônico.
+- Discutir o capitalismo canibal e a dependência das esferas não mercantilizadas.
 fontes:
-  - adorno-dialetica-esclarecimento
-  - benjamin-teses-historia
-  - hooks-ensinando-comunidade-1
-  - dussel-filosofia-libertacao
-  - hooks-ensinando-comunidade-2
-  - gorender-jacobinos-negros
-  - fraser-capitalismo-canibal
+- adorno-dialetica-esclarecimento
+- benjamin-teses-historia
+- hooks-ensinando-comunidade-1
+- dussel-filosofia-libertacao
+- hooks-ensinando-comunidade-2
+- gorender-jacobinos-negros
+- fraser-capitalismo-canibal
 encontros:
-  - 2026-12-12
-  - 2026-12-19
+- 2026-12-12
+- 2026-12-19
 status: ativo
 order: 1
 sidebar:
   nav: clube-do-livro
+drive_folder: https://drive.google.com/drive/folders/189lzzhJZujW2Zjit51zRBq67AyedHCy1
 ---
 
 ## Sobre o tema

@@ -17,6 +17,7 @@ sidebar:
 
 <p>
   <a class="btn btn--primary" href="{{ '/clube/temas/' | relative_url }}">Explorar temas</a>
+  <a class="btn btn--inverse" href="{{ '/clube/trilhas/teoria-critica-da-sociedade/' | relative_url }}">Ver trilha completa</a>
   <a class="btn btn--inverse" href="{{ '/clube/fontes/' | relative_url }}">Ver biblioteca</a>
 </p>
 
@@ -44,7 +45,7 @@ sidebar:
 {% if temas.size > 0 %}
 <h2>Temas</h2>
 <div class="grid__wrapper">
-  {% for post in temas limit:6 %}
+  {% for post in temas %}
     {% include archive-single.html type="grid" %}
   {% endfor %}
 </div>

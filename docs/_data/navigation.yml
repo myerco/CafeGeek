@@ -359,8 +359,29 @@ clube-do-livro:
   - title: "CLUBE DO LIVRO"
     icon: fas fa-book-open
     url: /clube/
+  - title: "Trilha: Teoria Crítica da Sociedade"
+    url: /clube/trilhas/teoria-critica-da-sociedade/
   - title: "Temas"
     url: /clube/temas/
+    children:
+      - title: "Teoria Crítica (introdução)"
+        url: /clube/temas/teoria-critica/
+      - title: "Capitalismo, Gênero, Raça e Classe"
+        url: /clube/temas/capitalismo-genero-raca-e-classe/
+      - title: "Democracia e poder popular na América Latina"
+        url: /clube/temas/democracia-e-poder-popular-na-america-latina/
+      - title: "Fundamentos da Teoria Crítica"
+        url: /clube/temas/fundamentos-da-teoria-critica/
+      - title: "Justiça Social, Insurreição e Luta pelo Reconhecimento"
+        url: /clube/temas/justica-social-insurreicao-e-luta-pelo-reconhecimento/
+      - title: "O Racismo Cultural da Dominação Global"
+        url: /clube/temas/o-racismo-cultural-da-dominacao-global/
+      - title: "Psicanálise, Afetos e Política"
+        url: /clube/temas/psicanalise-afetos-e-politica/
+      - title: "Racionalização e Emancipação"
+        url: /clube/temas/racionalizacao-e-emancipacao/
+      - title: "Teoria Marxista como ciência do poder político e do Estado"
+        url: /clube/temas/teoria-marxista-como-ciencia-do-poder-politico-e-do-estado/
   - title: "Artigos"
     url: /clube/artigos/
   - title: "Biblioteca"

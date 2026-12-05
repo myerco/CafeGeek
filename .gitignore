@@ -79,7 +79,7 @@ alunos
 avaliacoes
 
 # Fontes do Clube do Livro (PDFs ficam no Google Drive)
-fontes/
+/fontes/
 
 # Python
 __pycache__/
