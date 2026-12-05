@@ -1,0 +1,24 @@
+{% assign fonte = include.fonte %}
+{% assign drive_id = fonte.drive_id | default: "" %}
+{% assign fonte_url = fonte.link_externo | default: "" %}
+
+{% if fonte_url != "" %}
+  {% assign view_url = fonte_url %}
+{% elsif drive_id != "" %}
+  {% assign view_url = "https://drive.google.com/file/d/" | append: drive_id | append: "/view" %}
+{% else %}
+  {% assign view_url = "" %}
+{% endif %}
+
+{% if view_url != "" %}
+  {% unless include.compact %}<p class="clube-fonte-links">{% endunless %}
+    <a class="btn btn--primary btn--small" href="{{ view_url }}" target="_blank" rel="noopener">Abrir fonte</a>
+    {% if drive_id != "" and fonte_url == "" %}
+      <a class="btn btn--inverse btn--small" href="https://drive.google.com/file/d/{{ drive_id }}/preview" target="_blank" rel="noopener">Pré-visualizar</a>
+    {% endif %}
+  {% unless include.compact %}</p>{% endunless %}
+{% else %}
+  {% unless include.compact %}
+    <p class="clube-fonte-pendente"><em>Link da fonte ainda não cadastrado.</em></p>
+  {% endunless %}
+{% endif %}

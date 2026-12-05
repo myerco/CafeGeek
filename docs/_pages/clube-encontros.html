@@ -1,0 +1,20 @@
+---
+title: "Encontros"
+layout: archive
+permalink: /clube/encontros/
+author_profile: false
+sidebar:
+  nav: clube-do-livro
+---
+
+{% assign encontros = site.posts | where_exp: "p", "p.categories contains 'encontros'" %}
+
+<p>Registros dos encontros de discussão: pauta, ata, materiais e encaminhamentos.</p>
+
+{% if encontros.size > 0 %}
+{% for post in encontros %}
+  {% include archive-single.html type="list" %}
+{% endfor %}
+{% else %}
+<p class="notice notice--info">Nenhum encontro registrado ainda.</p>
+{% endif %}

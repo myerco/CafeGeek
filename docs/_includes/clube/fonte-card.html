@@ -1,0 +1,15 @@
+{% assign fonte = include.fonte %}
+<div class="grid__item">
+  <article class="archive__item clube-fonte-card" itemscope itemtype="https://schema.org/Book">
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      <a href="{{ fonte.url | relative_url }}" rel="permalink">{{ fonte.title }}</a>
+    </h2>
+    <p class="page__meta clube-fonte-meta">
+      {% if fonte.autor %}<span>{{ fonte.autor }}</span>{% endif %}
+      {% if fonte.ano %}<span class="clube-sep">·</span><span>{{ fonte.ano }}</span>{% endif %}
+      {% if fonte.tipo %}<span class="clube-badge">{{ fonte.tipo }}</span>{% endif %}
+    </p>
+    {% if fonte.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ fonte.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+    {% include clube/fonte-link.html fonte=fonte compact=true %}
+  </article>
+</div>

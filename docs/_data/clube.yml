@@ -1,0 +1,20 @@
+# Estado atual do Clube do Livro.
+# Preencha "tema" com o tema_id (nome do arquivo em _clube/temas) para
+# destacá-lo na página /clube/.
+atual:
+  tema: "teoria-critica"
+  desde: "2026-12-05"
+  encontro: "2026-12-12"
+
+# Encontros previstos.
+calendario:
+  - data: 2026-12-12
+    tema: teoria-critica
+    titulo: "Encontro 1 - Indústria cultural e consentimento"
+  - data: 2026-12-19
+    tema: teoria-critica
+    titulo: "Encontro 2 - Emancipação, comunidade e estratégia"
+
+links:
+  drive: ""
+  grupo: ""

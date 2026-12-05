@@ -1,0 +1,20 @@
+---
+title: "Artigos"
+layout: archive
+permalink: /clube/artigos/
+author_profile: false
+sidebar:
+  nav: clube-do-livro
+---
+
+{% assign artigos = site.clube | where_exp: "d", "d.categories contains 'artigos'" | sort: "date" | reverse %}
+
+<p>Ensaios e textos longos produzidos no contexto do clube, conectando os temas às leituras.</p>
+
+{% if artigos.size > 0 %}
+{% for post in artigos %}
+  {% include archive-single.html type="list" %}
+{% endfor %}
+{% else %}
+<p class="notice notice--info">Nenhum artigo publicado ainda.</p>
+{% endif %}

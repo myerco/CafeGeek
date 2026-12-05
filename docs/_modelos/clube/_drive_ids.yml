@@ -1,0 +1,7 @@
+# Copie este arquivo para a raiz da pasta sincronizada do Drive:
+#   fontes/_drive_ids.yml
+# Associe o fonte_id (nome do arquivo .md em _clube/fontes) ao ID do Drive.
+# O gerador usa esse ID quando a ficha ainda nao tem drive_id preenchido.
+#
+# exemplo:
+# adorno-dialetica: "1AbCdEfGhIjKlMnOpQrStUvWxYz"

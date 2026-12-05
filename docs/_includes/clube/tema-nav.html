@@ -1,0 +1,39 @@
+{% assign temas = site.clube | where_exp: "d", "d.categories contains 'temas'" | sort: "order" %}
+{% assign current_index = -1 %}
+{% for doc in temas %}
+  {% if doc.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if current_index >= 0 %}
+  {% assign total = temas.size %}
+  {% assign prev_index = current_index | minus: 1 %}
+  {% assign next_index = current_index | plus: 1 %}
+  {% assign has_prev = false %}
+  {% assign has_next = false %}
+  {% if current_index > 0 %}{% assign has_prev = true %}{% endif %}
+  {% if next_index < total %}{% assign has_next = true %}{% endif %}
+
+  {% if has_prev or has_next %}
+  <nav class="pagination">
+    {% if has_prev %}
+      {% assign prev_doc = temas[prev_index] %}
+      <a href="{{ prev_doc.url | relative_url }}" class="pagination--pager" title="{{ prev_doc.title | markdownify | strip_html }}">
+        Anterior<br><small>{{ prev_doc.title | markdownify | strip_html }}</small>
+      </a>
+    {% else %}
+      <a href="#" class="pagination--pager disabled">Anterior</a>
+    {% endif %}
+    {% if has_next %}
+      {% assign next_doc = temas[next_index] %}
+      <a href="{{ next_doc.url | relative_url }}" class="pagination--pager" title="{{ next_doc.title | markdownify | strip_html }}">
+        Próximo<br><small>{{ next_doc.title | markdownify | strip_html }}</small>
+      </a>
+    {% else %}
+      <a href="#" class="pagination--pager disabled">Próximo</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+{% endif %}

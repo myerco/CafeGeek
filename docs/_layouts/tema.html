@@ -1,0 +1,110 @@
+---
+layout: default
+---
+
+{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
+  {% include page__hero.html %}
+{% endif %}
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+
+    <div class="page__inner-wrap">
+      <header>
+        {% if page.title %}<h1 id="page-title" class="page__title p-name" itemprop="headline">
+          <a href="{{ page.url | absolute_url }}" class="u-url" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
+        </h1>{% endif %}
+        {% include page__meta.html %}
+      </header>
+
+      <section class="page__content e-content" itemprop="text">
+        {% if page.toc %}
+          <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: "Nesta página" }}</h4></header>
+              {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+            </nav>
+          </aside>
+        {% endif %}
+        {{ content }}
+      </section>
+
+      {% assign fontes = site.clube | where_exp: "d", "d.categories contains 'fontes'" %}
+      {% if page.fontes and page.fontes.size > 0 %}
+      <section class="clube-section">
+        <h2>Kit de leitura</h2>
+        <div class="grid__wrapper">
+          {% for fonte_id in page.fontes %}
+            {% assign fonte = fontes | where: "fonte_id", fonte_id | first %}
+            {% if fonte %}
+              {% include clube/fonte-card.html fonte=fonte %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if page.encontros and page.encontros.size > 0 %}
+      <section class="clube-section">
+        <h2>Calendário</h2>
+        <ul>
+          {% for data in page.encontros %}
+            <li>{{ data | date: "%d/%m/%Y" }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% assign tema_id = page.tema_id %}
+      {% if tema_id and tema_id != "" %}
+        {% assign resenhas = site.posts | where: "tema", tema_id | where_exp: "p", "p.categories contains 'resenhas'" %}
+        {% if resenhas.size > 0 %}
+        <section class="clube-section">
+          <h2>Resenhas deste tema</h2>
+          <div class="grid__wrapper">
+            {% for post in resenhas limit:6 %}
+              {% include archive-single.html type="grid" %}
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+
+        {% assign artigos = site.clube | where_exp: "d", "d.categories contains 'artigos'" | where: "tema", tema_id %}
+        {% if artigos.size > 0 %}
+        <section class="clube-section">
+          <h2>Artigos deste tema</h2>
+          <div class="grid__wrapper">
+            {% for post in artigos limit:6 %}
+              {% include archive-single.html type="grid" %}
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+
+        {% assign encontros = site.posts | where: "tema", tema_id | where_exp: "p", "p.categories contains 'encontros'" %}
+        {% if encontros.size > 0 %}
+        <section class="clube-section">
+          <h2>Encontros</h2>
+          <ul>
+            {% for post in encontros %}
+              <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.date %} - {{ post.date | date: "%d/%m/%Y" }}{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+      {% endif %}
+
+      <footer class="page__meta">
+        {% include page__date.html %}
+      </footer>
+
+      {% if page.share %}{% include social-share.html %}{% endif %}
+
+      {% include clube/tema-nav.html %}
+    </div>
+  </article>
+</div>

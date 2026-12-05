@@ -1,0 +1,22 @@
+---
+title: "Temas"
+layout: archive
+permalink: /clube/temas/
+author_profile: false
+sidebar:
+  nav: clube-do-livro
+---
+
+{% assign temas = site.clube | where_exp: "d", "d.categories contains 'temas'" | sort: "order" %}
+
+<p>Cada tema funciona como um plano de leitura: objetivos, fontes essenciais e complementares, perguntas de discussão e o roteiro dos encontros.</p>
+
+{% if temas.size > 0 %}
+<div class="grid__wrapper">
+  {% for post in temas %}
+    {% include archive-single.html type="grid" %}
+  {% endfor %}
+</div>
+{% else %}
+<p class="notice notice--info">Nenhum tema publicado ainda.</p>
+{% endif %}

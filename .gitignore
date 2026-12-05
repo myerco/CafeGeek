@@ -73,3 +73,14 @@ Plugins/*/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Projetos de alunos
+alunos
+avaliacoes
+
+# Fontes do Clube do Livro (PDFs ficam no Google Drive)
+fontes/
+
+# Python
+__pycache__/
+*.py[cod]

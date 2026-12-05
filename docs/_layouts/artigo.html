@@ -1,0 +1,68 @@
+---
+layout: default
+---
+
+{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
+  {% include page__hero.html %}
+{% endif %}
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/Article">
+    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+
+    <div class="page__inner-wrap">
+      <header>
+        {% if page.title %}<h1 id="page-title" class="page__title p-name" itemprop="headline">
+          <a href="{{ page.url | absolute_url }}" class="u-url" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
+        </h1>{% endif %}
+        {% include page__meta.html %}
+      </header>
+
+      <section class="page__content e-content" itemprop="text">
+        {% if page.toc %}
+          <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: "Nesta página" }}</h4></header>
+              {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+            </nav>
+          </aside>
+        {% endif %}
+        {{ content }}
+      </section>
+
+      {% if page.tema or page.fontes %}
+      <section class="clube-section">
+        <h2>Referências do artigo</h2>
+        <ul>
+          {% if page.tema %}
+            {% assign temas = site.clube | where_exp: "d", "d.categories contains 'temas'" %}
+            {% assign tema = temas | where: "tema_id", page.tema | first %}
+            {% if tema %}
+              <li><strong>Tema:</strong> <a href="{{ tema.url | relative_url }}">{{ tema.title }}</a></li>
+            {% endif %}
+          {% endif %}
+          {% if page.fontes and page.fontes.size > 0 %}
+            {% assign fontes = site.clube | where_exp: "d", "d.categories contains 'fontes'" %}
+            {% for fonte_id in page.fontes %}
+              {% assign fonte = fontes | where: "fonte_id", fonte_id | first %}
+              {% if fonte %}
+                <li><strong>Fonte:</strong> <a href="{{ fonte.url | relative_url }}">{{ fonte.title }}</a></li>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <footer class="page__meta">
+        {% include page__date.html %}
+      </footer>
+
+      {% if page.share %}{% include social-share.html %}{% endif %}
+    </div>
+  </article>
+</div>

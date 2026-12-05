@@ -1,0 +1,10 @@
+{% assign nota = include.nota | plus: 0 %}
+<span class="clube-rating" aria-label="Nota: {{ nota }} de 5">
+  {% for i in (1..5) %}
+    {% if i <= nota %}
+      <i class="fas fa-star" aria-hidden="true"></i>
+    {% else %}
+      <i class="far fa-star" aria-hidden="true"></i>
+    {% endif %}
+  {% endfor %}
+</span>

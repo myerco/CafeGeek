@@ -1,0 +1,22 @@
+---
+title: "Biblioteca"
+layout: archive
+permalink: /clube/fontes/
+author_profile: false
+sidebar:
+  nav: clube-do-livro
+---
+
+{% assign fontes = site.clube | where_exp: "d", "d.categories contains 'fontes'" | sort: "order" %}
+
+<p>Livros, artigos, capítulos e links que alimentam os temas do clube. Os arquivos ficam no Google Drive; aqui você encontra a ficha, a licença e o link de acesso.</p>
+
+{% if fontes.size > 0 %}
+<div class="grid__wrapper">
+  {% for fonte in fontes %}
+    {% include clube/fonte-card.html fonte=fonte %}
+  {% endfor %}
+</div>
+{% else %}
+<p class="notice notice--info">Nenhuma fonte cadastrada ainda.</p>
+{% endif %}

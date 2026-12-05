@@ -1,0 +1,20 @@
+---
+title: "Resenhas"
+layout: archive
+permalink: /clube/resenhas/
+author_profile: false
+sidebar:
+  nav: clube-do-livro
+---
+
+{% assign resenhas = site.posts | where_exp: "p", "p.categories contains 'resenhas'" %}
+
+<p>Resenhas e impressões de leitura produzidas pelos participantes do clube.</p>
+
+{% if resenhas.size > 0 %}
+{% for post in resenhas %}
+  {% include archive-single.html type="list" %}
+{% endfor %}
+{% else %}
+<p class="notice notice--info">Nenhuma resenha publicada ainda.</p>
+{% endif %}

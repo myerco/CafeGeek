@@ -6,6 +6,8 @@ main:
     url: /post-archive-feature-rows/
   - title: "Documentos"
     url: /page-archive/
+  - title: "Clube do Livro"
+    url: /clube/
   - title: "Sobre"
     url: /about/
 
@@ -352,6 +354,23 @@ soberania-digital:
         url: /curso/soberania-digital/infraestrutura-digital-soberania-e-geopolitica/
       - title: 1.10. Regulação, Controle, Autonomia e Transparência
         url: /curso/soberania-digital/regulacao-controle-autonomia-e-transparencia/
+
+clube-do-livro:
+  - title: "CLUBE DO LIVRO"
+    icon: fas fa-book-open
+    url: /clube/
+  - title: "Temas"
+    url: /clube/temas/
+  - title: "Artigos"
+    url: /clube/artigos/
+  - title: "Biblioteca"
+    url: /clube/fontes/
+  - title: "Resenhas"
+    url: /clube/resenhas/
+  - title: "Encontros"
+    url: /clube/encontros/
+  - title: "Sobre"
+    url: /clube/sobre/
 
 
 

@@ -1,0 +1,44 @@
+---
+layout: default
+---
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <div class="page__inner-wrap">
+      <header>
+        {% if page.title %}<h1 id="page-title" class="page__title p-name" itemprop="headline">
+          <a href="{{ page.url | absolute_url }}" class="u-url" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
+        </h1>{% endif %}
+        {% include page__meta.html %}
+      </header>
+
+      <section class="page__content e-content" itemprop="text">
+        {{ content }}
+
+        {% if page.temas and page.temas.size > 0 %}
+        <h2>Temas desta trilha</h2>
+        {% assign temas = site.clube | where_exp: "d", "d.categories contains 'temas'" %}
+        <div class="grid__wrapper">
+          {% for tema_id in page.temas %}
+            {% assign tema = temas | where: "tema_id", tema_id | first %}
+            {% if tema %}
+              <div class="grid__item">
+                <article class="archive__item">
+                  <h2 class="archive__item-title no_toc"><a href="{{ tema.url | relative_url }}">{{ tema.title }}</a></h2>
+                  {% if tema.excerpt %}<p class="archive__item-excerpt">{{ tema.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+                </article>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+
+      <footer class="page__meta">
+        {% include page__date.html %}
+      </footer>
+    </div>
+  </article>
+</div>

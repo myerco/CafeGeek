@@ -1,0 +1,63 @@
+/* Clube do Livro */
+
+.clube-section {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.clube-ficha {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 1em;
+  margin: 1em 0;
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.clube-fonte-meta {
+  margin: 0.25em 0;
+}
+
+.clube-badge {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0.1em 0.5em;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.12);
+  color: inherit;
+}
+
+.clube-sep {
+  margin: 0 0.35em;
+}
+
+.clube-fonte-links {
+  margin-top: 0.5em;
+}
+
+.clube-fonte-pendente {
+  color: #8a6d3b;
+}
+
+.clube-rating {
+  white-space: nowrap;
+  color: #d4a017;
+}
+
+.clube-spoiler {
+  margin: 1em 0;
+}
+
+.clube-spoiler__content {
+  margin-top: 0.5em;
+}

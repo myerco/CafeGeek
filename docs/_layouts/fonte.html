@@ -1,0 +1,87 @@
+---
+layout: default
+---
+
+{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
+  {% include page__hero.html %}
+{% endif %}
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+
+    <div class="page__inner-wrap">
+      <header>
+        {% if page.title %}<h1 id="page-title" class="page__title p-name" itemprop="headline">
+          <a href="{{ page.url | absolute_url }}" class="u-url" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
+        </h1>{% endif %}
+        {% include page__meta.html %}
+      </header>
+
+      <section class="page__content e-content" itemprop="text">
+        {% if page.toc %}
+          <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: "Nesta página" }}</h4></header>
+              {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+            </nav>
+          </aside>
+        {% endif %}
+
+        <dl class="clube-ficha">
+          {% if page.autor %}<dt>Autor</dt><dd>{{ page.autor }}</dd>{% endif %}
+          {% if page.ano %}<dt>Ano</dt><dd>{{ page.ano }}</dd>{% endif %}
+          {% if page.tipo %}<dt>Tipo</dt><dd>{{ page.tipo }}</dd>{% endif %}
+          {% if page.licenca %}<dt>Licença</dt><dd>{{ page.licenca }}</dd>{% endif %}
+          {% if page.acesso %}<dt>Acesso</dt><dd>{{ page.acesso }}</dd>{% endif %}
+          {% if page.arquivo %}<dt>Arquivo</dt><dd>{{ page.arquivo }}{% if page.bytes %} ({{ page.bytes | divided_by: 1048576.0 | round: 1 }} MB){% endif %}</dd>{% endif %}
+        </dl>
+
+        {% if page.acesso == "membros" %}
+          <p class="notice notice--warning">Fonte de acesso restrito aos membros do clube.</p>
+        {% endif %}
+
+        {% include clube/fonte-link.html fonte=page %}
+
+        {{ content }}
+      </section>
+
+      {% if page.temas and page.temas.size > 0 %}
+      <section class="clube-section">
+        <h2>Temas relacionados</h2>
+        {% assign temas = site.clube | where_exp: "d", "d.categories contains 'temas'" %}
+        <ul>
+          {% for tema_id in page.temas %}
+            {% assign tema = temas | where: "tema_id", tema_id | first %}
+            {% if tema %}<li><a href="{{ tema.url | relative_url }}">{{ tema.title }}</a></li>{% endif %}
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% assign fonte_id = page.fonte_id %}
+      {% if fonte_id and fonte_id != "" %}
+        {% assign resenhas = site.posts | where: "fonte", fonte_id | where_exp: "p", "p.categories contains 'resenhas'" %}
+        {% if resenhas.size > 0 %}
+        <section class="clube-section">
+          <h2>Resenhas desta fonte</h2>
+          <div class="grid__wrapper">
+            {% for post in resenhas limit:6 %}
+              {% include archive-single.html type="grid" %}
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      {% endif %}
+
+      <footer class="page__meta">
+        {% include page__date.html %}
+      </footer>
+
+      {% if page.share %}{% include social-share.html %}{% endif %}
+    </div>
+  </article>
+</div>
