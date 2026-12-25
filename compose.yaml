@@ -1,0 +1,25 @@
+# Preview local do site em container. Uso (na raiz do repositorio):
+#   docker compose up --build
+# O site fica em http://localhost:4000
+#
+# Nada aqui e lido pelo GitHub Pages: o build de producao continua sendo
+# feito a partir de docs/ com o Gemfile e o _config.yml existentes.
+services:
+  jekyll:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cafegeek-jekyll:local
+    working_dir: /workspace/docs
+    volumes:
+      - .:/workspace
+    ports:
+      # Troque para "127.0.0.1:4001:4000" se a porta 4000 ja estiver em uso
+      # pelo servidor Ruby local (bundle exec jekyll serve).
+      - "127.0.0.1:4000:4000"    # site
+      - "127.0.0.1:35729:35729"  # livereload
+    environment:
+      JEKYLL_ENV: development
+    command: >
+      bundle exec jekyll serve --host 0.0.0.0 --port 4000
+      --livereload --livereload-port 35729 --force_polling

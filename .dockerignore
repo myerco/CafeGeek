@@ -1,0 +1,20 @@
+# Contexto de build enxuto: o container monta o repositorio via volume,
+# entao nada disso precisa ser enviado ao daemon do Docker.
+.git
+.gitignore
+.vscode
+.opencode
+fontes
+alunos
+avaliacoes
+old
+tools
+docs/_site
+docs/.jekyll-cache
+docs/.sass-cache
+docs/.bundle
+docs/vendor
+docs/node_modules
+docs/.venv
+docs/scripts
+docs/content/artigos/referencias
